@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --surface: #141414;
+  --surface-elevated: #1c1c1c;
+  --foreground: #c4c4c4;
+  --foreground-muted: #737373;
+  --accent-from: #00b7d4;
+  --accent-to: #0e27a1;
+  --accent-gradient: linear-gradient(135deg, #00b7d4 0%, #0e27a1 100%);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-from) 35%, transparent);
+  color: #fff;
+}
+
+.bg-gradient-accent {
+  background: var(--accent-gradient);
+}
+
+.text-gradient-accent {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-gradient-accent {
+  border-image: var(--accent-gradient) 1;
+}
+
+.glow-accent {
+  box-shadow:
+    0 0 60px color-mix(in srgb, var(--accent-from) 12%, transparent),
+    0 0 120px color-mix(in srgb, var(--accent-to) 8%, transparent);
+}
+
+/* Tipografia em destaque */
+.text-display {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.text-heading {
+  font-size: clamp(1.875rem, 3.5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.text-subheading {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.text-lead {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.65;
+  color: var(--foreground);
+}
+
+.text-body-lg {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.text-eyebrow {
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-from);
+}
+
+.text-stat {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Animações */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.9s ease-out both;
+}
+
+.animate-on-enter {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.animate-on-enter.is-visible {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-on-enter.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-on-enter {
+    opacity: 1;
+    transform: none;
+  }
+}

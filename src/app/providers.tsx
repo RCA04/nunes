@@ -1,0 +1,18 @@
+"use client";
+
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import { SiteProvider } from "@/context/SiteContext";
+import { muiTheme } from "@/theme/muiTheme";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <AppRouterCacheProvider>
+      <ThemeProvider theme={muiTheme}>
+        <CssBaseline />
+        <SiteProvider>{children}</SiteProvider>
+      </ThemeProvider>
+    </AppRouterCacheProvider>
+  );
+}
